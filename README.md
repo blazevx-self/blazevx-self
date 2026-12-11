@@ -180,6 +180,37 @@ A practice-first project: built to gain hands-on experience with external APIs a
 
 <br>
 
+### 📲 [BlaZe-Self — Telegram channel control panel](https://github.com/blazevx-self/BlaZe-Self-bot)
+
+<p>
+  <img src="https://img.shields.io/badge/status-first__release-0d1117?style=flat-square&logoColor=ffffff" />&nbsp;
+  <a href="https://github.com/blazevx-self/BlaZe-Self-bot/stargazers"><img src="https://img.shields.io/github/stars/blazevx-self/BlaZe-Self-bot?style=flat-square&logo=github&logoColor=ffffff&label=stars&labelColor=161b22&color=0d1117" /></a>&nbsp;
+  <a href="https://github.com/blazevx-self/BlaZe-Self-bot/commits"><img src="https://img.shields.io/github/last-commit/blazevx-self/BlaZe-Self-bot?style=flat-square&label=last%20commit&labelColor=161b22&color=0d1117" /></a>&nbsp;
+  <img src="https://img.shields.io/github/license/blazevx-self/BlaZe-Self-bot?style=flat-square&label=license&labelColor=161b22&color=0d1117" />
+</p>
+
+A channel control panel that lives inside Telegram: the bot binds to the owner's channel on admin promotion, turns drafts into posts through a preview screen, and routes join requests into quick-action cards. Built as a clean-architecture reference project — dependency injection, typed service results, and tests from day one.
+
+<details>
+<summary><b>🔍 What's inside</b></summary>
+
+<br>
+
+| Area | Details |
+|:---|:---|
+| 🏗 **Architecture** | ~45 modules · routers → services → repositories · dependency-injector container · every service returns a typed `StartResult` |
+| 🔗 **Binding** | auto-bind when the bot becomes admin · creator-only · one active channel per owner · auto-unbind when rights are lost |
+| 📝 **Posts** | text with HTML and preview links · photo, video, document with caption · preview with publish / publish silent / edit / cancel · 24-hour draft lifetime |
+| 📨 **Join requests** | `chat_join_request` cards with accept / decline quick-action keyboards |
+| 🛡 **Guards** | anti-spam: callback debounce and message flood control · user message bodies never reach the logs |
+| 🧩 **Copy & config** | all bot texts in `config.yaml` · settings via pydantic-settings and `.env` |
+| 🧪 **Tests** | pytest + pytest-asyncio suites for the start, bind, post, and join services on fakes · ruff in CI |
+| 🚀 **DevOps** | Docker Compose (bot + PostgreSQL 16 + pgAdmin) · one-shot Alembic migration service · GitHub Actions on push and PR |
+
+</details>
+
+<br>
+
 > [!NOTE]
 > More projects are coming in 2027 — a web application and a messenger, built together with a frontend developer.
 
@@ -236,7 +267,7 @@ A practice-first project: built to gain hands-on experience with external APIs a
 - [x] Docker, Linux, VPS deployment
 - [x] First project deployed and running in production
 - [x] Second project: Self Music bot with external APIs (Deezer, AudD, yt-dlp)
-- [x] BlaZe Self: a practice project for managing a Telegram channel — post publishing, polls, and join requests
+- [x] BlaZe-Self-bot: channel control panel — post drafts with preview, silent publishing, join requests
 - [x] Tests (pytest)
 - [ ] FastAPI and REST APIs
 - [ ] Redis
