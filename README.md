@@ -183,7 +183,7 @@ A practice-first project: built to gain hands-on experience with external APIs a
 ### 📲 [BlaZe-Self — Telegram channel control panel](https://github.com/blazevx-self/BlaZe-Self-bot)
 
 <p>
-  <img src="https://img.shields.io/badge/status-first__release-0d1117?style=flat-square&logoColor=ffffff" />&nbsp;
+  <img src="https://img.shields.io/badge/status-practice__project-0d1117?style=flat-square&logoColor=ffffff" />&nbsp;
   <a href="https://github.com/blazevx-self/BlaZe-Self-bot/stargazers"><img src="https://img.shields.io/github/stars/blazevx-self/BlaZe-Self-bot?style=flat-square&logo=github&logoColor=ffffff&label=stars&labelColor=161b22&color=0d1117" /></a>&nbsp;
   <a href="https://github.com/blazevx-self/BlaZe-Self-bot/commits"><img src="https://img.shields.io/github/last-commit/blazevx-self/BlaZe-Self-bot?style=flat-square&label=last%20commit&labelColor=161b22&color=0d1117" /></a>&nbsp;
   <img src="https://img.shields.io/github/license/blazevx-self/BlaZe-Self-bot?style=flat-square&label=license&labelColor=161b22&color=0d1117" />
