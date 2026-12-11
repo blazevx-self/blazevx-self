@@ -236,8 +236,8 @@ A practice-first project: built to gain hands-on experience with external APIs a
 - [x] Docker, Linux, VPS deployment
 - [x] First project deployed and running in production
 - [x] Second project: Self Music bot with external APIs (Deezer, AudD, yt-dlp)
-- [ ] BlaZe-Desk: a channel control bot — draft posting, polls, anonymous messages, join requests, and stats reports
-- [ ] Tests (pytest)
+- [x] BlaZe Self: a practice project for managing a Telegram channel — post publishing, polls, and join requests
+- [x] Tests (pytest)
 - [ ] FastAPI and REST APIs
 - [ ] Redis
 - [ ] Team project: a web app and a messenger
