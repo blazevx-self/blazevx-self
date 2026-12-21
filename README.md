@@ -211,6 +211,35 @@ A channel control panel that lives inside Telegram: the bot binds to the owner's
 
 <br>
 
+### 🎥 [Tik-Tok — userbot for TikTok media](https://github.com/blazevx-self/Tik-Tok-userbot)
+
+<p>
+  <img src="https://img.shields.io/badge/status-in__development-0d1117?style=flat-square&logoColor=ffffff" />&nbsp;
+  <a href="https://github.com/blazevx-self/Tik-Tok-userbot/stargazers"><img src="https://img.shields.io/github/stars/blazevx-self/Tik-Tok-userbot?style=flat-square&logo=github&logoColor=ffffff&label=stars&labelColor=161b22&color=0d1117" /></a>&nbsp;
+  <a href="https://github.com/blazevx-self/Tik-Tok-userbot/commits"><img src="https://img.shields.io/github/last-commit/blazevx-self/Tik-Tok-userbot?style=flat-square&label=last%20commit&labelColor=161b22&color=0d1117" /></a>&nbsp;
+  <img src="https://img.shields.io/github/license/blazevx-self/Tik-Tok-userbot?style=flat-square&label=license&labelColor=161b22&color=0d1117" />
+</p>
+
+A userbot running on a personal Telegram account: it watches one chosen chat for TikTok links, pulls the media and replies with it — videos with thumbnail and streaming playback, slideshows as photo albums with the audio track alongside. Fourteen flat files, no database, no fuss.
+
+<details>
+<summary><b>🔍 What's inside</b></summary>
+
+<br>
+
+| Area | Details |
+|:---|:---|
+| 🧠 **Core** | Kurigram (Pyrogram fork) client · link filter in one configured chat · asyncio semaphore caps concurrent downloads |
+| 🎥 **Video** | yt-dlp with format selection and cached info-json · ffprobe metadata · ffmpeg-generated thumbnail · streaming upload |
+| 🖼 **Slideshows** | gallery-dl photo carousels · images sent as album chunks · audio track delivered as a separate file |
+| 🔗 **Links** | regex extraction with dedupe · vm./vt./t. short-link resolution over httpx · TikWM API fallback with chunked streaming download |
+| 🛡 **Guards** | per-tool timeouts with subprocess kill · retries on geo-blocked IPs · typed `DownloaderError` carrying the last stderr line |
+| 🚀 **DevOps** | Dockerfile and docker-compose · GitHub Actions Docker workflow · pydantic-settings config from `.env` |
+
+</details>
+
+<br>
+
 > [!NOTE]
 > More projects are coming in 2027 — a web application and a messenger, built together with a frontend developer.
 
@@ -268,6 +297,7 @@ A channel control panel that lives inside Telegram: the bot binds to the owner's
 - [x] First project deployed and running in production
 - [x] Second project: Self Music bot with external APIs (Deezer, AudD, yt-dlp)
 - [x] BlaZe-Self-bot: channel control panel — post drafts with preview, silent publishing, join requests
+- [x] Tik-Tok userbot: TikTok videos and slideshows delivered into Telegram via a personal account
 - [x] Tests (pytest)
 - [ ] FastAPI and REST APIs
 - [ ] Redis
