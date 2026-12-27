@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlaZe Self — Python backend developer</title>
+<meta name="description" content="BlaZe Self — Python backend разработчик. Telegram-боты, асинхронность, базы данных, продакшен.">
+<link rel="icon" type="image/png" href="img/avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<canvas id="codefield" aria-hidden="true"></canvas>
+<div class="grid-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="noise" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="logo" href="#hero"><span class="logo-mark"></span>BlaZe<span class="logo-dim">_self</span></a>
+  <nav class="nav-links">
+    <a href="#projects">проекты</a>
+    <a href="#about">обо мне</a>
+    <a href="#services">услуги</a>
+    <a href="#contacts">контакты</a>
+  </nav>
+  <a class="btn btn-light btn-small" href="https://t.me/blazevx" target="_blank" rel="noopener">Связаться <span class="arr">↗</span></a>
+</header>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <p class="overline" data-reveal>привет, я BlaZe Self · python backend</p>
+    <h1 data-reveal>Python-разработчик.<br>Делаю <span class="pill">Telegram-ботов</span></h1>
+    <p class="hero-sub" data-reveal>Асинхронность, базы данных, бэкенд-технологии — с февраля 2026.
+      Веду приложение от проектирования логики и структуры до реализации, тестирования и запуска.</p>
+    <div class="hero-actions" data-reveal>
+      <a class="btn btn-light" href="https://t.me/blazevx" target="_blank" rel="noopener">Написать мне <span class="arr">↗</span></a>
+      <a class="btn btn-ghost" href="#projects">Проекты <span class="arr">↓</span></a>
+      <a class="btn btn-ghost" href="#services">Что я умею <span class="arr">↓</span></a>
+    </div>
+    <p class="hero-meta mono" data-reveal>aiogram 3&nbsp;&nbsp;·&nbsp;&nbsp;SQLAlchemy 2&nbsp;&nbsp;·&nbsp;&nbsp;PostgreSQL 16&nbsp;&nbsp;·&nbsp;&nbsp;Docker</p>
+  </div>
+
+  <div class="hero-right">
+    <div class="entity" id="entity">
+      <div class="entity-card" id="entityCard">
+        <div class="face face-front">
+          <img src="img/avatar.png" alt="BlaZe Self — сущность">
+          <div class="entity-plate mono">
+            <span>blaze_self</span>
+            <b>entity.py</b>
+          </div>
+          <div class="entity-ring" aria-hidden="true"></div>
+        </div>
+        <div class="face face-back mono">
+          <p># кто это</p>
+          <p>role = "backend"</p>
+          <p>stack = [aiogram, sqlalchemy,</p>
+          <p>&nbsp;&nbsp;postgres, docker]</p>
+          <p>uptime = "24/7"</p>
+          <p class="dim"># потяни меня</p>
+        </div>
+      </div>
+    </div>
+    <p class="entity-hint mono">← покрути: карточка крутится сама и слушается руки →</p>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="projects" id="projects">
+  <p class="overline" data-reveal>01 — проекты</p>
+  <h2 data-reveal>Вот что я сделал.</h2>
+  <p class="section-sub" data-reveal>Демо живёт внутри Telegram, код — на GitHub.
+    Всё, что бежит по экрану выше и вокруг, — кусочки моего же кода.</p>
+
+  <div class="cards">
+    <a class="card" href="https://github.com/blazevx-self/BlaZe-bot" target="_blank" rel="noopener" data-reveal>
+      <div class="card-top mono"><span>01</span><span class="tag">in production</span></div>
+      <h3>BlaZe | Bot</h3>
+      <p>RPG-бот во вселенной Tokyo Ghoul: экономика, мини-игры, модерация групп и AI-чат. Живёт на собственном VPS.</p>
+      <div class="chips mono"><i>aiogram 3</i><i>PostgreSQL</i><i>Docker</i></div>
+      <span class="card-link mono">смотреть код <span class="arr">↗</span></span>
+    </a>
+    <a class="card" href="https://github.com/blazevx-self/Self-Music-bot" target="_blank" rel="noopener" data-reveal>
+      <div class="card-top mono"><span>02</span><span class="tag">practice</span></div>
+      <h3>Self-Music</h3>
+      <p>Музыкальный ассистент: поиск через Deezer, распознавание мелодий через AudD, плейлисты под настроение.</p>
+      <div class="chips mono"><i>aiogram</i><i>yt-dlp</i><i>FFmpeg</i></div>
+      <span class="card-link mono">смотреть код <span class="arr">↗</span></span>
+    </a>
+    <a class="card" href="https://github.com/blazevx-self/BlaZe-Self-bot" target="_blank" rel="noopener" data-reveal>
+      <div class="card-top mono"><span>03</span><span class="tag">v1 shipped</span></div>
+      <h3>BlaZe-Self</h3>
+      <p>Панель управления каналом: черновики постов с предпросмотром, тихая публикация, заявки на вступление.</p>
+      <div class="chips mono"><i>aiogram</i><i>SQLAlchemy</i><i>Alembic</i></div>
+      <span class="card-link mono">смотреть код <span class="arr">↗</span></span>
+    </a>
+    <a class="card" href="https://github.com/blazevx-self/Tik-Tok-userbot" target="_blank" rel="noopener" data-reveal>
+      <div class="card-top mono"><span>04</span><span class="tag">in development</span></div>
+      <h3>Tik-Tok userbot</h3>
+      <p>Юзербот на личном аккаунте: скачивает видео и слайд-шоу из TikTok по ссылкам прямо в чат.</p>
+      <div class="chips mono"><i>Kurigram</i><i>yt-dlp</i><i>gallery-dl</i></div>
+      <span class="card-link mono">смотреть код <span class="arr">↗</span></span>
+    </a>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="about-text">
+    <p class="overline" data-reveal>02 — обо мне</p>
+    <h2 data-reveal>Код не врёт.<br>Он работает так,<br>как написан.</h2>
+    <p data-reveal>Занимаюсь Python-разработкой с февраля 2026 года. Работаю с асинхронным
+      программированием, базами данных и backend-технологиями.</p>
+    <p data-reveal>Создаю полноценные приложения: от проектирования логики и структуры до реализации,
+      тестирования и запуска. Больше всего мне нравится создавать Telegram-ботов.</p>
+    <p class="dim" data-reveal>Слои вместо спагетти, типизированные ответы вместо словарей,
+      миграции вместо ручного SQL.</p>
+    <div class="stats" data-reveal>
+      <div><b>4</b><span>проекта</span></div>
+      <div><b>1</b><span>в продакшене</span></div>
+      <div><b>24/7</b><span>на VPS</span></div>
+    </div>
+  </div>
+
+  <div class="badge-stage" id="badgeStage">
+    <div class="badge" id="badge">
+      <div class="badge-inner">
+        <div class="badge-face badge-front">
+          <span class="badge-lanyard mono">blazevx_self · team of one</span>
+          <img src="img/avatar.png" alt="BlaZe Self">
+          <b>BlaZe Self</b>
+          <span class="mono dim">python backend developer</span>
+          <span class="badge-row mono"><i>ник</i> BlaZe</span>
+          <span class="badge-row mono"><i>tg</i> @blazevx</span>
+        </div>
+        <div class="badge-face badge-back mono">
+          <p class="badge-title"># стек</p>
+          <p>Python · asyncio · aiogram</p>
+          <p>Pydantic · SQLAlchemy</p>
+          <p>PostgreSQL · Alembic</p>
+          <p>Docker · Linux · Redis</p>
+          <p class="dim"># нажми — вернусь лицом</p>
+        </div>
+      </div>
+    </div>
+    <p class="badge-hint mono">визитка: тяни мышью, клик — перевернуть</p>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="services">
+  <p class="overline" data-reveal>03 — услуги</p>
+  <h2 data-reveal>Чем могу помочь.</h2>
+
+  <div class="folder" id="folder" data-reveal>
+    <span class="folder-tab mono">услуги</span>
+    <div class="folder-lid" aria-hidden="true"></div>
+    <div class="folder-body">
+      <div class="service"><h3>Telegram-боты с нуля</h3><p>От идеи до деплоя: логика, тексты, клавиатуры, CI и наблюдение за жизнью.</p></div>
+      <div class="service"><h3>Интеграции API и сервисов</h3><p>Платежи, парсеры, сторонние API — связываю в один аккуратный пайплайн.</p></div>
+      <div class="service"><h3>Автоматизация задач</h3><p>Скрипты и боты, которые делают рутину вместо тебя и не устают.</p></div>
+      <div class="service"><h3>Поддержка и доработка</h3><p>Чужой и свой код: исправление ошибок, рефакторинг, тесты на важные места.</p></div>
+    </div>
+  </div>
+
+  <h3 class="process-title" data-reveal>Как это происходит</h3>
+  <div class="process" id="process">
+    <div class="track" aria-hidden="true"><i class="track-fill" id="trackFill"></i></div>
+    <div class="step"><span class="step-ico">💬</span><b>Знакомимся</b><p>Рассказываешь идею — я задаю вопросы.</p></div>
+    <div class="step"><span class="step-ico">✏️</span><b>Проектирую</b><p>Схема, архитектура, тексты бота.</p></div>
+    <div class="step"><span class="step-ico">⌨️</span><b>Пишу</b><p>Код, тесты, линтер — всё зелёное.</p></div>
+    <div class="step"><span class="step-ico">🚀</span><b>Запускаю</b><p>Деплой, CI и присмотр за продакшеном.</p></div>
+  </div>
+</section>
+
+<!-- ================= CONTACTS ================= -->
+<section class="contacts" id="contacts">
+  <p class="overline" data-reveal>04 — контакты</p>
+  <h2 data-reveal>Расскажите,<br>что задумали.</h2>
+  <p class="section-sub" data-reveal>Хватит пары строк — отвечу и предложу, с чего начать.</p>
+
+  <div class="plaques">
+    <a class="plaque" href="https://t.me/blazevx" target="_blank" rel="noopener" data-reveal>
+      <span class="plaque-ico">✈️</span><span class="arr mono">↗</span>
+      <b>Telegram</b><span class="mono dim">@blazevx · личные сообщения</span>
+    </a>
+    <a class="plaque" href="https://t.me/blazevx_self" target="_blank" rel="noopener" data-reveal>
+      <span class="plaque-ico">📡</span><span class="arr mono">↗</span>
+      <b>Канал</b><span class="mono dim">@blazevx_self · заметки и посты</span>
+    </a>
+    <a class="plaque" href="https://github.com/blazevx-self" target="_blank" rel="noopener" data-reveal>
+      <span class="plaque-ico">🧬</span><span class="arr mono">↗</span>
+      <b>GitHub</b><span class="mono dim">blazevx-self · весь код</span>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <span class="mono">BlaZe Self · python backend · © 2026</span>
+  <a class="mono" href="#hero">наверх ↑</a>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
