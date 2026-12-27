@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlaZe Self — Python backend developer</title>
+<meta name="description" content="BlaZe Self — Python backend разработчик. Telegram-боты, асинхронность, базы данных, продакшен.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000'/%3E%3Cpath d='M26 18c-6 0-6 6-6 9s-1 5-4 6v2c3 1 4 3 4 6s0 9 6 9M38 18c6 0 6 6 6 9s1 5 4 6v2c-3 1-4 3-4 6s0 9-6 9' stroke='%23fff' stroke-width='4.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>@@CSS@@</style>
+</head>
+<body>
+<script>document.documentElement.classList.replace('no-js','js');</script>
+
+<!-- ============ иконки: линейные SVG, эмодзи нет ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-braces" viewBox="0 0 24 24">
+    <path d="M9.6 3.2C7 3.2 7 5.8 7 7.1c0 1.4-.6 2.1-1.9 2.4v1c1.3.3 1.9 1 1.9 2.4 0 1.3 0 3.9 2.6 3.9"/>
+    <path d="M14.4 3.2C17 3.2 17 5.8 17 7.1c0 1.4.6 2.1 1.9 2.4v1c-1.3.3-1.9 1-1.9 2.4 0 1.3 0 3.9-2.6 3.9"/>
+  </symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><line x1="21.5" y1="2.5" x2="11" y2="13"/><polygon points="21.5 2.5 14.6 21.5 11 13 2.5 9.4 21.5 2.5"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56l-.01-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.35.78 1.05.78 2.12l-.01 3.14c0 .31.2.67.79.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.6a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+  <symbol id="i-launch" viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.4 18.4A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="3.5"/><path d="M12 3.5v4"/><circle cx="12" cy="2.8" r="1.2"/><circle cx="8.8" cy="13" r="1.3"/><circle cx="15.2" cy="13" r="1.3"/><path d="M9.5 16.6h5"/><path d="M1.5 12v3M22.5 12v3"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1.5" y1="14" x2="6.5" y2="14"/><line x1="9.5" y1="8" x2="14.5" y2="8"/><line x1="17.5" y1="16" x2="22.5" y2="16"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><polygon points="10 8.2 16.2 12 10 15.8 10 8.2"/><path d="M12 20.8v1.7M8 21.4l-.6 1.4M16 21.4l.6 1.4"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3.5 13.8 11.4 13.8 10.6 22 20.5 10.2 12.6 10.2 13 2"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.4" rx="8.4" ry="3"/><path d="M20.4 12c0 1.66-3.76 3-8.4 3s-8.4-1.34-8.4-3"/><path d="M3.6 5.4v13.2c0 1.66 3.76 3 8.4 3s8.4-1.34 8.4-3V5.4"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4 7-4A2 2 0 0 0 21 16z"/><polyline points="3.3 7 12 12 20.7 7"/><line x1="12" y1="22" x2="12" y2="12"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2.4 2.4 7.2 12 12 21.6 7.2 12 2.4"/><polyline points="2.4 16.8 12 21.6 21.6 16.8"/><polyline points="2.4 12 12 16.8 21.6 12"/></symbol>
+  <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.5M7.8 16.3a6 6 0 0 1 0-8.5"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4.5 17 10 11.5 4.5 6"/><line x1="12.5" y1="19" x2="20" y2="19"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M15.6 3.6a5.5 5.5 0 0 0-6.9 6.9L3 16.2V21h4.8l5.7-5.7a5.5 5.5 0 0 0 6.9-6.9l-3.2 3.2-3-.7-.7-3z"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><rect x="2.8" y="3.4" width="7.4" height="6" rx="1.6"/><rect x="13.8" y="14.6" width="7.4" height="6" rx="1.6"/><path d="M6.5 9.4v5.2a3 3 0 0 0 3 3h4.3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 4.6 5.9v5.5c0 4.4 3.1 8.4 7.4 9.8 4.3-1.4 7.4-5.4 7.4-9.8V5.9z"/><polyline points="9 12 11.3 14.3 15.4 10.2"/></symbol>
+</svg>
+
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="grid-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="noise" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+<div class="scrollbar" aria-hidden="true"><i id="scrollFill"></i></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#hero">
+    <img class="logo-ico" src="@@ICON@@" alt="">
+    BlaZe<span class="logo-dim">_self</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#projects"><span class="nl-num">01</span>портфолио</a>
+    <a href="#about"><span class="nl-num">02</span>обо мне</a>
+    <a href="#services"><span class="nl-num">03</span>услуги</a>
+    <a href="#contacts"><span class="nl-num">04</span>контакты</a>
+  </nav>
+  <a class="btn btn-light btn-small" href="https://t.me/blazevx" target="_blank" rel="noopener">
+    <svg class="ico"><use href="#i-send"/></svg> Связаться
+  </a>
+</header>
+
+<main>
+
+<!-- ================= ГЛАВНАЯ ================= -->
+<section class="hero" id="hero">
+  <img class="hero-banner" src="@@BANNER@@" alt="" aria-hidden="true">
+
+  <div class="hero-left">
+    <p class="overline overline-hero boot" style="--d:.05s">Привет, я BlaZe Self · Россия</p>
+    <h1 class="boot" style="--d:.14s">Python backend-разработчик.
+      Делаю <span class="pill">Telegram-ботов</span>, бэкенд и автоматизацию.</h1>
+    <p class="hero-sub boot" style="--d:.24s">Придумываю логику, проектирую структуру и довожу до продакшена сам —
+      от первой строчки до деплоя на VPS. И пишу так, чтобы код было трудно сломать.</p>
+
+    <div class="hero-actions boot" style="--d:.34s">
+      <a class="btn btn-light" data-magnet href="https://t.me/blazevx" target="_blank" rel="noopener"><svg class="ico"><use href="#i-send"/></svg> Написать мне</a>
+      <a class="btn btn-ghost" data-magnet href="#projects"><svg class="ico"><use href="#i-layers"/></svg> Портфолио</a>
+      <a class="btn btn-ghost" data-magnet href="#services"><svg class="ico"><use href="#i-down"/></svg> Что я умею</a>
+    </div>
+
+    <ul class="tags boot" style="--d:.44s">
+      <li><svg class="ico"><use href="#i-zap"/></svg> Python + asyncio</li>
+      <li><svg class="ico"><use href="#i-send"/></svg> Telegram Bot API</li>
+      <li><svg class="ico"><use href="#i-db"/></svg> Базы данных</li>
+      <li><svg class="ico"><use href="#i-box"/></svg> Docker + CI</li>
+    </ul>
+
+    <div class="codeblock boot" style="--d:.54s">
+      <div class="cb-top"><i></i><i></i><i></i><svg class="ico"><use href="#i-code"/></svg><b>blazevx.py</b></div>
+      <pre><code><span class="c-key">blazevx</span> = {
+  <span class="c-str">"role"</span>: <span class="c-str">"python backend"</span>,
+  <span class="c-str">"since"</span>: <span class="c-str">"2026-02"</span>,
+  <span class="c-str">"stack"</span>: [<span class="c-str">"aiogram"</span>, <span class="c-str">"sqlalchemy"</span>, <span class="c-str">"postgres"</span>],
+  <span class="c-str">"projects"</span>: 4,
+  <span class="c-str">"in_production"</span>: 1,
+  <span class="c-str">"contact"</span>: <span class="c-str">"@blazevx"</span>,
+}<span class="cursor"></span></code></pre>
+    </div>
+  </div>
+
+  <div class="stage3d" id="heroStage">
+    <div class="rig boot-scale" id="heroRig" style="--d:.3s">
+      <div class="l-floor" aria-hidden="true"><span></span></div>
+      <div class="l-halo" aria-hidden="true"><img src="@@BANNER@@" alt=""></div>
+      <i class="g-ring g1" aria-hidden="true"></i>
+      <i class="g-ring g2" aria-hidden="true"></i>
+      <i class="g-ring g3" aria-hidden="true"></i>
+
+      <div class="card3d" id="heroCard">
+        <div class="c-face c-front">
+          <i class="c-sheen" aria-hidden="true"></i>
+          <div class="c-top mono">
+            <span class="c-logo"><img src="@@ICON@@" alt=""></span>
+            <span class="c-id">ID · 001 · est. 2026-02</span>
+          </div>
+          <div class="c-mid">
+            <img class="c-word" src="@@WORD@@" alt="BlaZe self">
+            <span class="c-rule"></span>
+            <span class="c-role mono">python backend developer</span>
+          </div>
+          <div class="c-band" aria-hidden="true"><span>BLAZEVXBLAZEVXBLAZEVXBLAZEVXBLAZEVXBLAZEVX</span></div>
+          <div class="c-bottom mono">
+            <span>tg @blazevx</span>
+            <span class="c-dot"></span>
+            <span>code / bot / future</span>
+          </div>
+        </div>
+        <div class="c-face c-back mono">
+          <p class="c-back-title"># стек</p>
+          <p>python <i>·</i> asyncio</p>
+          <p>aiogram 3 <i>·</i> pydantic</p>
+          <p>sqlalchemy <i>·</i> alembic</p>
+          <p>postgresql <i>·</i> redis</p>
+          <p>docker <i>·</i> linux <i>·</i> ci</p>
+          <p class="c-back-hint"># клик — вернуть лицо</p>
+        </div>
+        <i class="c-edge e-l" aria-hidden="true"></i>
+        <i class="c-edge e-r" aria-hidden="true"></i>
+        <i class="c-edge e-t" aria-hidden="true"></i>
+        <i class="c-edge e-b" aria-hidden="true"></i>
+      </div>
+
+      <div class="l-glass mono" aria-hidden="true">
+        <span>uptime = "24/7"</span>
+        <span>projects = 4</span>
+      </div>
+    </div>
+    <p class="stage-hint mono boot" style="--d:.9s">крутится сама · потяни рукой · клик — перевернуть</p>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>PYTHON BACKEND · TELEGRAM BOTS · ASYNCIO · POSTGRESQL · DOCKER · CI/CD · </span>
+    <span>PYTHON BACKEND · TELEGRAM BOTS · ASYNCIO · POSTGRESQL · DOCKER · CI/CD · </span>
+  </div>
+</div>
+<div class="strip rev" aria-hidden="true">
+  <div class="strip-track">
+    <span>BLAZE SELF · BLAZE SELF · BLAZE SELF · BLAZE SELF · BLAZE SELF · BLAZE SELF · </span>
+    <span>BLAZE SELF · BLAZE SELF · BLAZE SELF · BLAZE SELF · BLAZE SELF · BLAZE SELF · </span>
+  </div>
+</div>
+
+<!-- ================= 01 ПОРТФОЛИО ================= -->
+<section class="projects" id="projects">
+  <span class="ghost" data-parallax="0.10" aria-hidden="true">01</span>
+  <div class="sec-head" data-reveal>
+    <p class="overline"><span class="num">01</span>Портфолио<i class="rule"></i></p>
+    <h2>Вот что я сделал.</h2>
+    <p class="section-sub">Демо живёт внутри Telegram, код — на GitHub.
+      Всё, что разлетелось из центра экрана, — кусочки моего же кода.</p>
+  </div>
+
+  <div class="cards">
+    <a class="card" data-tilt href="https://github.com/blazevx-self/BlaZe-bot" target="_blank" rel="noopener" data-reveal>
+      <span class="card-idx" aria-hidden="true">01</span>
+      <div class="card-top">
+        <span class="card-ico"><svg class="ico"><use href="#i-bot"/></svg></span>
+        <span class="tag">in production</span>
+      </div>
+      <h3>BlaZe | Bot</h3>
+      <p>RPG-бот во вселенной Tokyo Ghoul: экономика, мини-игры, модерация групп и AI-чат. Живёт на собственном VPS.</p>
+      <div class="chips mono"><i>aiogram 3</i><i>PostgreSQL</i><i>Docker</i></div>
+      <span class="card-link mono">смотреть код <svg class="ico"><use href="#i-arrow"/></svg></span>
+    </a>
+
+    <a class="card" data-tilt href="https://github.com/blazevx-self/Self-Music-bot" target="_blank" rel="noopener" data-reveal>
+      <span class="card-idx" aria-hidden="true">02</span>
+      <div class="card-top">
+        <span class="card-ico"><svg class="ico"><use href="#i-music"/></svg></span>
+        <span class="tag">practice project</span>
+      </div>
+      <h3>Self-Music</h3>
+      <p>Музыкальный ассистент: поиск через Deezer, распознавание мелодий через AudD, плейлисты под настроение.</p>
+      <div class="chips mono"><i>aiogram</i><i>yt-dlp</i><i>FFmpeg</i></div>
+      <span class="card-link mono">смотреть код <svg class="ico"><use href="#i-arrow"/></svg></span>
+    </a>
+
+    <a class="card" data-tilt href="https://github.com/blazevx-self/BlaZe-Self-bot" target="_blank" rel="noopener" data-reveal>
+      <span class="card-idx" aria-hidden="true">03</span>
+      <div class="card-top">
+        <span class="card-ico"><svg class="ico"><use href="#i-sliders"/></svg></span>
+        <span class="tag">practice project</span>
+      </div>
+      <h3>BlaZe-Self</h3>
+      <p>Панель управления каналом: черновики постов с предпросмотром, тихая публикация, заявки на вступление.</p>
+      <div class="chips mono"><i>aiogram</i><i>SQLAlchemy</i><i>Alembic</i></div>
+      <span class="card-link mono">смотреть код <svg class="ico"><use href="#i-arrow"/></svg></span>
+    </a>
+
+    <a class="card" data-tilt href="https://github.com/blazevx-self/Tik-Tok-userbot" target="_blank" rel="noopener" data-reveal>
+      <span class="card-idx" aria-hidden="true">04</span>
+      <div class="card-top">
+        <span class="card-ico"><svg class="ico"><use href="#i-play"/></svg></span>
+        <span class="tag">in development</span>
+      </div>
+      <h3>Tik-Tok userbot</h3>
+      <p>Юзербот на личном аккаунте: скачивает видео и слайд-шоу из TikTok по ссылкам и присылает прямо в чат.</p>
+      <div class="chips mono"><i>Kurigram</i><i>yt-dlp</i><i>gallery-dl</i></div>
+      <span class="card-link mono">смотреть код <svg class="ico"><use href="#i-arrow"/></svg></span>
+    </a>
+  </div>
+</section>
+
+<!-- ================= 02 ОБО МНЕ ================= -->
+<section class="about" id="about">
+  <span class="ghost" data-parallax="0.10" aria-hidden="true">02</span>
+  <div class="about-text">
+    <div class="sec-head" data-reveal>
+      <p class="overline"><span class="num">02</span>Обо мне<i class="rule"></i></p>
+      <h2>Код не врёт.<br>Он работает так,<br>как написан.</h2>
+    </div>
+    <p data-reveal>Занимаюсь Python-разработкой с февраля 2026 года. Работаю с асинхронным
+      программированием, базами данных и backend-технологиями.</p>
+    <p data-reveal>Создаю полноценные приложения: от проектирования логики и структуры до реализации,
+      тестирования и запуска. Больше всего мне нравится создавать Telegram-ботов.</p>
+    <p class="mono dim" data-reveal>слои вместо спагетти · типизированные ответы вместо словарей · миграции вместо ручного SQL</p>
+
+    <div class="stats" data-reveal>
+      <div><b>2026-02</b><span>пишу на python</span></div>
+      <div><b data-count="4">0</b><span>проекта</span></div>
+      <div><b data-count="1">0</b><span>в продакшене</span></div>
+      <div><b>24/7</b><span>на VPS</span></div>
+    </div>
+  </div>
+
+  <div class="badge-stage" id="badgeStage">
+    <div class="badge" id="badge">
+      <div class="badge-lanyard" aria-hidden="true"><i></i></div>
+      <div class="card3d card3d-badge">
+        <div class="c-face c-front">
+          <i class="c-sheen" aria-hidden="true"></i>
+          <div class="c-top mono">
+            <span class="c-logo"><img src="@@ICON@@" alt=""></span>
+            <span class="c-id">team of one</span>
+          </div>
+          <div class="c-mid">
+            <img class="c-word" src="@@WORD@@" alt="BlaZe self">
+            <span class="c-rule"></span>
+            <span class="c-role mono">python backend developer</span>
+          </div>
+          <div class="c-band" aria-hidden="true"><span>BLAZEVXBLAZEVXBLAZEVXBLAZEVXBLAZEVXBLAZEVX</span></div>
+          <div class="c-bottom mono">
+            <span>tg @blazevx</span><span class="c-dot"></span><span>ru · remote</span>
+          </div>
+        </div>
+        <div class="c-face c-back mono">
+          <p class="c-back-title"># чем занимаюсь</p>
+          <p>telegram-боты с нуля</p>
+          <p>интеграции api</p>
+          <p>автоматизация рутины</p>
+          <p>поддержка и доработка</p>
+          <p class="c-back-hint"># клик — вернуть лицо</p>
+        </div>
+        <i class="c-edge e-l" aria-hidden="true"></i>
+        <i class="c-edge e-r" aria-hidden="true"></i>
+        <i class="c-edge e-t" aria-hidden="true"></i>
+        <i class="c-edge e-b" aria-hidden="true"></i>
+      </div>
+    </div>
+    <p class="badge-hint mono">визитка: тяни мышью · клик — перевернуть</p>
+  </div>
+</section>
+
+<!-- ================= 03 УСЛУГИ ================= -->
+<section class="services" id="services">
+  <span class="ghost" data-parallax="0.10" aria-hidden="true">03</span>
+  <div class="sec-head" data-reveal>
+    <p class="overline"><span class="num">03</span>Услуги<i class="rule"></i></p>
+    <h2>Чем могу помочь.</h2>
+    <p class="section-sub">Папка открывается, когда до неё доскроллишь.</p>
+  </div>
+
+  <div class="folder" id="folder" data-tilt-folder>
+    <div class="f-box">
+      <div class="f-back" aria-hidden="true">
+        <span class="f-stamp mono">blazevx · services · 2026</span>
+        <span class="f-beam"></span>
+      </div>
+      <div class="f-papers">
+        <div class="service">
+          <span class="s-ico"><svg class="ico"><use href="#i-bot"/></svg></span>
+          <h3>Telegram-боты с нуля</h3>
+          <p>От идеи до деплоя: логика, тексты, клавиатуры, CI и присмотр за жизнью бота.</p>
+        </div>
+        <div class="service">
+          <span class="s-ico"><svg class="ico"><use href="#i-flow"/></svg></span>
+          <h3>Интеграции API и сервисов</h3>
+          <p>Платежи, парсеры, сторонние API — связываю в один аккуратный пайплайн.</p>
+        </div>
+        <div class="service">
+          <span class="s-ico"><svg class="ico"><use href="#i-wrench"/></svg></span>
+          <h3>Автоматизация задач</h3>
+          <p>Скрипты и боты, которые делают рутину вместо тебя и не устают.</p>
+        </div>
+        <div class="service">
+          <span class="s-ico"><svg class="ico"><use href="#i-shield"/></svg></span>
+          <h3>Поддержка и доработка</h3>
+          <p>Чужой и свой код: исправление ошибок, рефакторинг, тесты на важные места.</p>
+        </div>
+      </div>
+      <div class="f-lid" aria-hidden="true">
+        <span class="f-tab mono">услуги</span>
+        <span class="f-latch"></span>
+        <span class="f-lid-text mono">открой меня</span>
+      </div>
+      <i class="f-wall f-wall-l" aria-hidden="true"></i>
+      <i class="f-wall f-wall-r" aria-hidden="true"></i>
+      <i class="f-wall f-wall-b" aria-hidden="true"></i>
+    </div>
+  </div>
+
+  <h3 class="process-title" data-reveal>Как это происходит</h3>
+  <div class="process" id="process">
+    <div class="track" aria-hidden="true"><i class="track-fill" id="trackFill"></i></div>
+
+    <div class="step">
+      <span class="step-cube"><i class="sc-face sc-a"><svg class="ico"><use href="#i-chat"/></svg></i><i class="sc-face sc-b"><svg class="ico"><use href="#i-chat"/></svg></i></span>
+      <span class="step-num mono">01</span>
+      <b>Знакомимся</b>
+      <p>Рассказываешь идею — я задаю вопросы и считаю объём.</p>
+    </div>
+    <div class="step">
+      <span class="step-cube"><i class="sc-face sc-a"><svg class="ico"><use href="#i-pen"/></svg></i><i class="sc-face sc-b"><svg class="ico"><use href="#i-pen"/></svg></i></span>
+      <span class="step-num mono">02</span>
+      <b>Проектирую</b>
+      <p>Схема, архитектура, тексты бота — показываю до кода.</p>
+    </div>
+    <div class="step">
+      <span class="step-cube"><i class="sc-face sc-a"><svg class="ico"><use href="#i-terminal"/></svg></i><i class="sc-face sc-b"><svg class="ico"><use href="#i-terminal"/></svg></i></span>
+      <span class="step-num mono">03</span>
+      <b>Пишу</b>
+      <p>Код, тесты, линтер и CI — всё зелёное до сдачи.</p>
+    </div>
+    <div class="step">
+      <span class="step-cube"><i class="sc-face sc-a"><svg class="ico"><use href="#i-launch"/></svg></i><i class="sc-face sc-b"><svg class="ico"><use href="#i-launch"/></svg></i></span>
+      <span class="step-num mono">04</span>
+      <b>Запускаю</b>
+      <p>Деплой на VPS, Docker и присмотр за продакшеном.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 КОНТАКТЫ ================= -->
+<section class="contacts" id="contacts">
+  <span class="ghost" data-parallax="0.10" aria-hidden="true">04</span>
+  <div class="sec-head" data-reveal>
+    <p class="overline"><span class="num">04</span>Контакты<i class="rule"></i></p>
+    <h2>Расскажите,<br>что задумали.</h2>
+    <p class="section-sub">Хватит пары строк — отвечу и предложу, с чего начать.</p>
+  </div>
+
+  <div class="plaques">
+    <a class="plaque" data-tilt href="https://t.me/blazevx" target="_blank" rel="noopener" data-reveal>
+      <span class="plaque-ico"><svg class="ico"><use href="#i-send"/></svg></span>
+      <span class="plaque-arr"><svg class="ico"><use href="#i-arrow"/></svg></span>
+      <b>Telegram</b>
+      <span class="mono dim">@blazevx · личные сообщения</span>
+    </a>
+    <a class="plaque" data-tilt href="https://t.me/blazevx_self" target="_blank" rel="noopener" data-reveal>
+      <span class="plaque-ico"><svg class="ico"><use href="#i-radio"/></svg></span>
+      <span class="plaque-arr"><svg class="ico"><use href="#i-arrow"/></svg></span>
+      <b>Канал</b>
+      <span class="mono dim">@blazevx_self · заметки и посты</span>
+    </a>
+    <a class="plaque" data-tilt href="https://github.com/blazevx-self" target="_blank" rel="noopener" data-reveal>
+      <span class="plaque-ico"><svg class="ico"><use href="#i-github"/></svg></span>
+      <span class="plaque-arr"><svg class="ico"><use href="#i-arrow"/></svg></span>
+      <b>GitHub</b>
+      <span class="mono dim">blazevx-self · весь код</span>
+    </a>
+  </div>
+
+  <a class="cta" data-tilt href="https://t.me/blazevx" target="_blank" rel="noopener" data-reveal>
+    <span class="cta-in">
+      <b>Написать в Telegram</b>
+      <span class="mono">отвечаю быстро · предоплата · маленький объём — за день</span>
+    </span>
+    <span class="cta-ico"><svg class="ico"><use href="#i-arrow"/></svg></span>
+  </a>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="foot-word" aria-hidden="true"><span>BLAZEVX</span><span>BLAZEVX</span></div>
+  <div class="foot-row">
+    <span class="mono">BlaZe Self · python backend · © 2026</span>
+    <a class="mono foot-up" href="#hero"><svg class="ico"><use href="#i-up"/></svg> наверх</a>
+  </div>
+</footer>
+
+<script>@@JS@@</script>
+</body>
+</html>

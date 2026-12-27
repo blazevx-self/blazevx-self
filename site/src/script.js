@@ -1,21 +1,30 @@
 'use strict';
 
 /* ============================================================
-   BlaZe Self · портфолио
-   1. трёхмерное поле кода (настоящая перспектива, не плоскость)
-   2. 3D-визитка в hero: крутится сама, слушается руки, клик — переворот
-   3. визитка в «обо мне»: тяни мышью + клик-переворот + маятник
-   4. наклон карточек, папка, процесс, появление блоков
+   BlaZe Self · портфолио · всё поведение в одном файле
+   0. страховки: страница не должна стать невидимой ни при каком сбое
+   1. трёхмерное поле кода (перспективная проекция, отталкивание от мыши)
+   2. hero-визитка: сама крутится, инерция после броска, параллакс, клик-переворот
+   3. визитка «обо мне»: маятник на шнурке, перетаскивание, клик-переворот
+   4. наклоны, папка, процесс, появление, прогресс, счётчики, магнит
    ============================================================ */
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-const MONO = '"JetBrains Mono", ui-monospace, monospace';
+const MONO = '"Cascadia Code", "JetBrains Mono", ui-monospace, Consolas, monospace';
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 
-/* ============ 1. ПОЛЕ КОДА: 3D-проекция ============ */
+/* ---------- 0. страховки ---------- */
+function revealAll() {
+  document.querySelectorAll('[data-reveal]:not(.in)').forEach((el) => el.classList.add('in'));
+  document.querySelectorAll('.sec-head').forEach((el) => el.classList.add('in'));
+}
+window.addEventListener('error', revealAll);          // любой сбой JS — показываем контент
+if (!('IntersectionObserver' in window)) revealAll();  // старый браузер — показываем всё
+
+/* ---------- 1. поле кода ---------- */
 const canvas = document.getElementById('field');
-const ctx = canvas.getContext('2d');
+const ctx = canvas ? canvas.getContext('2d') : null;
 let W = 0, H = 0, CX = 0, CY = 0, DPR = 1;
 
 function resize() {
@@ -24,17 +33,19 @@ function resize() {
   H = window.innerHeight;
   CX = W / 2;
   CY = H / 2;
-  canvas.width = Math.round(W * DPR);
-  canvas.height = Math.round(H * DPR);
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (ctx) {
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
 }
 resize();
-window.addEventListener('resize', () => { resize(); measureHero(); });
 
-const FOCAL = 860;        // фокус: чем больше, тем «плосче» перспектива
-const Z_FAR = 1500;       // дальше этого частица почти невидима
-const Z_NEAR = -620;      // ближе этого — уже растаяла
+const FOCAL = 860;
+const Z_FAR = 1500;
+const Z_NEAR = -620;
 let camYaw = 0, camPitch = 0, camLift = 0, t = 0;
+let mouseX = -9999, mouseY = -9999;
 
 const POOL = [
   'await bot.send_message(...)', 'git push origin main', 'SELECT * FROM channels',
@@ -52,22 +63,19 @@ const MAX_PARTS = 230;
 
 function spawn(opt) {
   if (parts.length >= MAX_PARTS) return;
-  const burst = !!opt.burst;
   parts.push({
     text: POOL[(Math.random() * POOL.length) | 0],
     x: opt.x, y: opt.y, z: opt.z,
     vx: opt.vx || 0, vy: opt.vy || 0, vz: opt.vz || 0,
     size: opt.size || 11,
     life: 0,
-    ttl: opt.ttl || (burst ? 170 + Math.random() * 110 : 420 + Math.random() * 420),
+    ttl: opt.ttl || (opt.burst ? 170 + Math.random() * 110 : 420 + Math.random() * 420),
     maxR: opt.maxR || Math.min(W, H) * 0.36,
-    spin: opt.spin || 0,
     drag: opt.drag || 0.995,
     dust: !!opt.dust,
   });
 }
 
-/* фоновая пыль: кусочки кода живут во всём объёме сцены */
 function spawnDust() {
   const z = Math.random() * Z_FAR;
   const k = FOCAL / (FOCAL + z);
@@ -84,13 +92,13 @@ function spawnDust() {
   });
 }
 
-/* вдох у визитки в hero: код рождается рядом с карточкой */
 const heroCard = document.getElementById('heroCard');
 let heroBox = null;
 function measureHero() {
   if (!heroCard) return;
   const r = heroCard.getBoundingClientRect();
-  heroBox = r.width > 40 && r.bottom > 0 && r.top < H ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null;
+  heroBox = r.width > 40 && r.bottom > 0 && r.top < H
+    ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null;
 }
 function spawnFromCard() {
   if (!heroBox) return;
@@ -98,8 +106,8 @@ function spawnFromCard() {
   const k = FOCAL / (FOCAL + z);
   const a = Math.random() * Math.PI * 2;
   spawn({
-    x: (heroBox.x - CX + (Math.random() - 0.5) * 150) / k,
-    y: (heroBox.y - CY + (Math.random() - 0.5) * 190) / k,
+    x: (heroBox.x - CX + (Math.random() - 0.5) * 160) / k,
+    y: (heroBox.y - CY + (Math.random() - 0.5) * 200) / k,
     z,
     vx: Math.cos(a) * 0.5, vy: Math.sin(a) * 0.4 - 0.2, vz: 0.25 + Math.random() * 0.5,
     size: 10 + Math.random() * 5,
@@ -108,11 +116,9 @@ function spawnFromCard() {
   });
 }
 
-/* взрыв из центра экрана — на секции проектов */
 function burst(n) {
   for (let i = 0; i < n; i++) {
     const a = Math.random() * Math.PI * 2;
-    const el = (Math.random() - 0.5) * 1.1;
     const sp = 1.6 + Math.random() * 4.6;
     spawn({
       burst: true,
@@ -120,16 +126,15 @@ function burst(n) {
       y: (Math.random() - 0.5) * 60,
       z: 60 + Math.random() * 320,
       vx: Math.cos(a) * sp,
-      vy: Math.sin(a) * sp * 0.72 + el,
-      vz: (Math.random() - 0.42) * sp * 1.5,   // часть летит прямо на зрителя
+      vy: Math.sin(a) * sp * 0.72 + (Math.random() - 0.5) * 1.1,
+      vz: (Math.random() - 0.42) * sp * 1.5,
       size: 9 + Math.random() * 7,
-      maxR: Math.min(W, H) * (0.26 + Math.random() * 0.16),  // испаряются, не доходя до краёв
+      maxR: Math.min(W, H) * (0.26 + Math.random() * 0.16),
       drag: 0.972,
     });
   }
 }
 
-/* проекция точки мира на экран */
 function project(x, y, z) {
   const cy = Math.cos(camYaw), sy = Math.sin(camYaw);
   let X = x * cy - z * sy;
@@ -145,28 +150,40 @@ function project(x, y, z) {
 
 let lastFont = '';
 function tickField() {
+  if (!ctx) return;
   ctx.clearRect(0, 0, W, H);
   ctx.textBaseline = 'middle';
 
   for (let i = parts.length - 1; i >= 0; i--) {
     const p = parts[i];
     p.life++;
+
+    /* мягкое отталкивание от курсора в экранных координатах */
+    const pr0 = project(p.x, p.y, p.z);
+    if (pr0 && mouseX > -999) {
+      const dx = pr0.sx - mouseX, dy = pr0.sy - mouseY;
+      const d2 = dx * dx + dy * dy;
+      if (d2 < 22500 && d2 > 1) {
+        const f = (1 - Math.sqrt(d2) / 150) * 0.5 / pr0.k;
+        p.vx += (dx / Math.sqrt(d2)) * f;
+        p.vy += (dy / Math.sqrt(d2)) * f;
+      }
+    }
+
     p.x += p.vx; p.y += p.vy; p.z += p.vz;
-    const d = p.drag;
-    p.vx *= d; p.vy *= d; p.vz *= d;
+    p.vx *= p.drag; p.vy *= p.drag; p.vz *= p.drag;
     if (p.dust) p.vy -= 0.0006;
 
     const pr = project(p.x, p.y, p.z);
-    const dead = p.life > p.ttl || !pr || pr.Z > Z_FAR || pr.Z < Z_NEAR;
-    if (dead) {
-      if (p.dust && !reduced) spawnDust();     // пыль сразу перерождается
+    if (p.life > p.ttl || !pr || pr.Z > Z_FAR || pr.Z < Z_NEAR) {
+      if (p.dust && !reduced) spawnDust();
       parts.splice(i, 1);
       continue;
     }
 
     const dist = Math.hypot(pr.sx - CX, pr.sy - CY);
     const fadeIn = clamp(p.life / 34, 0, 1);
-    const fadeEdge = clamp(1 - dist / p.maxR, 0, 1);          // гаснем раньше края экрана
+    const fadeEdge = clamp(1 - dist / p.maxR, 0, 1);
     const fadeOut = clamp(1 - p.life / p.ttl, 0, 1);
     const fadeFar = clamp(1 - pr.Z / Z_FAR, 0, 1);
     const fadeNear = clamp((pr.Z - Z_NEAR) / 260, 0, 1);
@@ -183,7 +200,7 @@ function tickField() {
   }
 }
 
-/* ============ 2. ВИЗИТКА В HERO: сама крутится + слушается руки ============ */
+/* ---------- 2. hero-визитка ---------- */
 const rig = document.getElementById('heroRig');
 const heroStage = document.getElementById('heroStage');
 const front = heroCard ? heroCard.querySelector('.c-front') : null;
@@ -198,7 +215,7 @@ if (rig && heroStage) {
   });
   heroStage.addEventListener('pointermove', (e) => {
     const r = heroStage.getBoundingClientRect();
-    tRy = ((e.clientX - r.left) / r.width - 0.5) * 26;    // лёгкий параллакс за мышью
+    tRy = ((e.clientX - r.left) / r.width - 0.5) * 26;
     tRx = (0.5 - (e.clientY - r.top) / r.height) * 20;
     if (front) {
       front.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
@@ -209,23 +226,20 @@ if (rig && heroStage) {
     moved += Math.abs(dx) + Math.abs(dy);
     ry += dx * 0.5;
     rx = clamp(rx - dy * 0.36, -62, 62);
-    vry = dx * 0.5; vrx = -dy * 0.36;                      // импульс для инерции
+    vry = dx * 0.5; vrx = -dy * 0.36;
     lastPX = e.clientX; lastPY = e.clientY;
   });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) =>
     heroStage.addEventListener(ev, () => { dragging = false; }));
-  heroStage.addEventListener('pointerup', () => {
-    if (moved < 8) flipped = !flipped;                      // клик — переворот
-  });
+  heroStage.addEventListener('pointerup', () => { if (moved < 8) flipped = !flipped; });
   heroStage.addEventListener('pointerleave', () => { tRy = 0; tRx = 0; });
 }
 
 function flipTarget() {
-  const base = Math.round(ry / 360) * 360;
-  return flipped ? base + 180 : base;
+  return flipped ? Math.round(ry / 360) * 360 + 180 : Math.round(ry / 360) * 360;
 }
 
-/* ============ 3. ВИЗИТКА В «ОБО МНЕ»: тяни + клик-переворот ============ */
+/* ---------- 3. визитка «обо мне» ---------- */
 const badge = document.getElementById('badge');
 const stage = document.getElementById('badgeStage');
 let bx = 0, by = 0, bDrag = false, bMoved = 0, bLastX = 0, bLastY = 0;
@@ -254,7 +268,7 @@ if (badge && stage) {
     }));
 }
 
-/* ============ 4. НАКЛОН КАРТОЧЕК ЗА МЫШЬЮ ============ */
+/* ---------- 4. наклоны карточек ---------- */
 if (canHover && !reduced) {
   document.querySelectorAll('[data-tilt]').forEach((el) => {
     el.addEventListener('pointermove', (e) => {
@@ -273,15 +287,44 @@ if (canHover && !reduced) {
   });
 }
 
-/* папка тоже дышит в 3D */
+/* магнитные кнопки */
+if (canHover && !reduced) {
+  document.querySelectorAll('[data-magnet]').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--bx', ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + 'px');
+      el.style.setProperty('--by', ((e.clientY - r.top - r.height / 2) * 0.28).toFixed(1) + 'px');
+    });
+    el.addEventListener('pointerleave', () => {
+      el.style.setProperty('--bx', '0px');
+      el.style.setProperty('--by', '0px');
+    });
+  });
+}
+
+/* свечение за курсором */
+const glow = document.getElementById('glow');
+if (glow && canHover && !reduced) {
+  let gx = 0, gy = 0, gtx = 0, gty = 0;
+  window.addEventListener('pointermove', (e) => {
+    gtx = e.clientX; gty = e.clientY;
+    document.body.classList.add('lit');
+  }, { passive: true });
+  (function glowLoop() {
+    gx += (gtx - gx) * 0.12;
+    gy += (gty - gy) * 0.12;
+    glow.style.transform = 'translate3d(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px,0)';
+    requestAnimationFrame(glowLoop);
+  })();
+}
+
+/* папка дышит в 3D */
 const folder = document.getElementById('folder');
 if (folder && canHover && !reduced) {
   folder.addEventListener('pointermove', (e) => {
     const r = folder.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width - 0.5;
-    const py = (e.clientY - r.top) / r.height - 0.5;
-    folder.style.setProperty('--fry', (px * 9).toFixed(2) + 'deg');
-    folder.style.setProperty('--frx', (9 - py * 7).toFixed(2) + 'deg');
+    folder.style.setProperty('--fry', (((e.clientX - r.left) / r.width - 0.5) * 9).toFixed(2) + 'deg');
+    folder.style.setProperty('--frx', (9 - ((e.clientY - r.top) / r.height - 0.5) * 7).toFixed(2) + 'deg');
   });
   folder.addEventListener('pointerleave', () => {
     folder.style.setProperty('--fry', '0deg');
@@ -289,75 +332,124 @@ if (folder && canHover && !reduced) {
   });
 }
 
-/* ============ появление блоков ============ */
-const revealIO = new IntersectionObserver((entries) => {
-  entries.forEach((en) => {
-    if (en.isIntersecting) { en.target.classList.add('in'); revealIO.unobserve(en.target); }
-  });
-}, { threshold: 0.14 });
-document.querySelectorAll('[data-reveal]').forEach((el) => revealIO.observe(el));
-
-/* ============ взрыв кода на секции проектов ============ */
-let bursted = false;
-const projectsIO = new IntersectionObserver((entries) => {
-  entries.forEach((en) => {
-    if (en.isIntersecting && !bursted) {
-      bursted = true;
-      if (!reduced) burst(95);
-      projectsIO.disconnect();
-    }
-  });
-}, { threshold: 0.22 });
-projectsIO.observe(document.getElementById('projects'));
-
-/* ============ папка раскрывается на скролле ============ */
-if (folder) {
-  const folderIO = new IntersectionObserver((entries) => {
+/* ---------- появление блоков ---------- */
+let ioWorked = false;
+if ('IntersectionObserver' in window) {
+  const revealIO = new IntersectionObserver((entries) => {
+    ioWorked = true;
     entries.forEach((en) => {
-      if (en.isIntersecting) { folder.classList.add('open'); folderIO.disconnect(); }
+      if (en.isIntersecting) { en.target.classList.add('in'); revealIO.unobserve(en.target); }
     });
-  }, { threshold: 0.3 });
-  folderIO.observe(folder);
+  }, { threshold: 0.14 });
+  document.querySelectorAll('[data-reveal]').forEach((el) => revealIO.observe(el));
+
+  /* активная ссылка в навигации */
+  const links = {};
+  document.querySelectorAll('.nav-links a').forEach((a) => { links[a.getAttribute('href').slice(1)] = a; });
+  const navIO = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      const a = links[en.target.id];
+      if (!a) return;
+      a.classList.toggle('on', en.isIntersecting);
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  ['projects', 'about', 'services', 'contacts'].forEach((id) => {
+    const s = document.getElementById(id);
+    if (s) navIO.observe(s);
+  });
+
+  /* папка раскрывается на скролле */
+  if (folder) {
+    const folderIO = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { folder.classList.add('open'); folderIO.disconnect(); }
+      });
+    }, { threshold: 0.3 });
+    folderIO.observe(folder);
+  }
+
+  /* взрыв кода на секции проектов */
+  let bursted = false;
+  const projectsIO = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting && !bursted) {
+        bursted = true;
+        if (!reduced) burst(95);
+        projectsIO.disconnect();
+      }
+    });
+  }, { threshold: 0.22 });
+  const projectsSec = document.getElementById('projects');
+  if (projectsSec) projectsIO.observe(projectsSec);
+
+  /* процесс: кубики белеют, линия заполняется */
+  const steps = Array.from(document.querySelectorAll('.step'));
+  const trackFill = document.getElementById('trackFill');
+  if (steps.length && trackFill) {
+    const stepIO = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('done');
+        stepIO.unobserve(en.target);
+        const done = steps.filter((s) => s.classList.contains('done')).length;
+        trackFill.style.width = (done / steps.length) * 100 + '%';
+      });
+    }, { threshold: 0.55 });
+    steps.forEach((s) => stepIO.observe(s));
+  }
+
+  /* счётчики цифр */
+  const countIO = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      countIO.unobserve(en.target);
+      const to = parseInt(en.target.dataset.count, 10) || 0;
+      if (reduced) { en.target.textContent = to; return; }
+      const t0 = performance.now();
+      (function tick(now) {
+        const k = clamp((now - t0) / 900, 0, 1);
+        en.target.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(tick);
+      })(t0);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('[data-count]').forEach((el) => countIO.observe(el));
 }
 
-/* ============ процесс: кубики переворачиваются, линия белеет ============ */
-const steps = Array.from(document.querySelectorAll('.step'));
-const trackFill = document.getElementById('trackFill');
-const stepIO = new IntersectionObserver((entries) => {
-  entries.forEach((en) => {
-    if (!en.isIntersecting) return;
-    en.target.classList.add('done');
-    stepIO.unobserve(en.target);
-    const done = steps.filter((s) => s.classList.contains('done')).length;
-    trackFill.style.width = (done / steps.length) * 100 + '%';
-  });
-}, { threshold: 0.55 });
-steps.forEach((s) => stepIO.observe(s));
+/* если IO так и не сработал — через 4 секунды показываем всё */
+setTimeout(() => { if (!ioWorked) revealAll(); }, 4000);
 
-/* ============ навигация и полоса прогресса ============ */
+/* ---------- скролл: прогресс, навигация, параллаксы ---------- */
 const nav = document.getElementById('nav');
 const scrollFill = document.getElementById('scrollFill');
+const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
+const heroBanner = document.querySelector('.hero-banner');
+
 function onScroll() {
   const y = window.scrollY || 0;
-  nav.classList.toggle('scrolled', y > 40);
+  if (nav) nav.classList.toggle('scrolled', y > 40);
   const max = document.documentElement.scrollHeight - window.innerHeight;
-  scrollFill.style.width = (max > 0 ? (y / max) * 100 : 0).toFixed(2) + '%';
+  if (scrollFill) scrollFill.style.width = (max > 0 ? (y / max) * 100 : 0).toFixed(2) + '%';
   camLift = -y * 0.05;
+  parallaxEls.forEach((el) => {
+    const r = el.parentElement.getBoundingClientRect();
+    el.style.setProperty('--gp', ((r.top - H / 2) * parseFloat(el.dataset.parallax)).toFixed(1) + 'px');
+  });
+  if (heroBanner) heroBanner.style.setProperty('--bp', (y * 0.08).toFixed(1) + 'px');
   measureHero();
 }
 window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', () => { resize(); onScroll(); });
+window.addEventListener('pointermove', (e) => { mouseX = e.clientX; mouseY = e.clientY; }, { passive: true });
 onScroll();
 
-/* ============ главный цикл ============ */
+/* ---------- главный цикл ---------- */
 let dustSeeded = false;
 function loop() {
   t++;
-
-  /* камера дышит: поле кода медленно поворачивается в глубине */
   camYaw = Math.sin(t * 0.0016) * 0.3;
   camPitch = Math.sin(t * 0.0011) * 0.11;
 
-  /* пыль + дыхание у визитки */
   if (!dustSeeded) {
     for (let i = 0; i < 64; i++) spawnDust();
     dustSeeded = true;
@@ -365,15 +457,14 @@ function loop() {
   if (parts.length < 96 && Math.random() < 0.3) spawnDust();
   if (Math.random() < 0.16) spawnFromCard();
 
-  /* hero-визитка */
   if (rig) {
     if (!dragging) {
       if (flipped) {
-        ry += (flipTarget() - ry) * 0.09;                   // плавно доворачиваемся до тыла
+        ry += (flipTarget() - ry) * 0.09;
         rx += (0 - rx) * 0.07;
         vry = 0; vrx = 0;
       } else {
-        ry += 0.17 + vry;                                   // крутится сама + инерция после руки
+        ry += 0.17 + vry;
         vry *= 0.93;
         rx += (vrx - rx * 0.02) * 0.06;
         vrx *= 0.9;
@@ -388,13 +479,12 @@ function loop() {
       'deg) rotateY(' + (ry + ryOff).toFixed(2) + 'deg)';
   }
 
-  /* визитка в «обо мне»: маятник на шнурке + наклон от движения */
   if (badge) {
     if (!bDrag) {
       swing = Math.sin(t / 78) * 2.6;
       bTiltX += (Math.sin(t / 110) * 5 - bTiltX) * 0.04;
       bTiltY += (Math.cos(t / 96) * 7 - bTiltY) * 0.04;
-      bx *= 0.995; by *= 0.995;                             // медленно возвращается в центр
+      bx *= 0.995; by *= 0.995;
     } else {
       bTiltY = clamp(bTiltY + bvx * 0.5, -26, 26);
       bTiltX = clamp(bTiltX - bvy * 0.4, -22, 22);
@@ -411,13 +501,13 @@ function loop() {
   requestAnimationFrame(loop);
 }
 
-if (reduced) {
-  /* без движения: показываем сцену статично и не гоняем цикл */
+if (reduced || !ctx) {
   if (rig) rig.style.transform = 'rotateX(-7deg) rotateY(-19deg)';
   if (badge) badge.style.transform = 'rotateX(4deg) rotateY(-11deg)';
   for (let i = 0; i < 30; i++) spawnDust();
-  parts.forEach((p) => { p.life = 150; });                   // чтобы статичный кадр был видимым
+  parts.forEach((p) => { p.life = 150; });
   tickField();
+  revealAll();
 } else {
   loop();
 }
